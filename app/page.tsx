@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import styles from './_css/Top.module.css'
+import { getAllWorks } from '../db/data'
 
-export default function Home() {
+export default async function Home() {
+  const works = await getAllWorks();
   return (
     <>
       <div className={styles["section-wrapper"]}>
@@ -77,6 +79,14 @@ export default function Home() {
           </section>
           <section className={`${styles['recent']} works-list`}>
             <h2>最近の更新</h2>
+            <div className="scroll-x">
+              {works.map((work) => (
+                <div className="card" key={work.id}>
+                  <Link href={`/works/${work.id}`}><img src={work.coverUrl} alt="書影" /></Link>
+                </div>
+              ))}
+            </div>
+            {/*
             <div className='scroll-x'>
               <div className="card">
                 <Link href="/"><img src="https://placehold.jp/500x710.png" alt="書影" /></Link>
@@ -139,6 +149,7 @@ export default function Home() {
                 <Link href="/"><p>著者名</p></Link>
               </div>
             </div>
+            */}
           </section>
           <section className={`${styles['history']} works-list`}>
             <h2>閲覧履歴</h2>
