@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import styles from './_css/Top.module.css'
-import { getAllWorks } from '../db/data'
+import { Suspense } from 'react';
+import LoadWorks from './_components/LoadWorks';
 
 export default async function Home() {
-  const works = await getAllWorks();
   return (
     <>
       <div className={styles["section-wrapper"]}>
@@ -80,11 +80,9 @@ export default async function Home() {
           <section className={`${styles['recent']} works-list`}>
             <h2>最近の更新</h2>
             <div className="scroll-x">
-              {works.map((work) => (
-                <div className="card" key={work.id}>
-                  <Link href={`/works/${work.id}`}><img src={work.coverUrl} alt="書影" /></Link>
-                </div>
-              ))}
+              <Suspense fallback={<p>読み方</p>}>
+              <LoadWorks />
+              </Suspense>
             </div>
             {/*
             <div className='scroll-x'>

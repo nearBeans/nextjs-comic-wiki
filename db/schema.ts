@@ -1,5 +1,7 @@
+import { relations } from "drizzle-orm";
 import { pgTable, bigint, text, varchar, date, numeric, primaryKey } from "drizzle-orm/pg-core";
 
+/* Define Table */
 export const Works = pgTable('Works', {
   id: bigint('id', {mode: 'number'})
     .primaryKey()
@@ -33,4 +35,6 @@ export const WorkAuthors = pgTable('WorkAuthors', {
     role: varchar('role', {length: 50})
   },
   (t) => [primaryKey({ columns: [t.workId, t.authorId] })]
-);  
+);
+
+/* Define Relations */
